@@ -51,28 +51,28 @@ h1{
 
 <div class="card">
     <h1>Пойдем в РБ через</h1>
-    <div id="timer">00:12:00</div>
+    <div id="timer">12:00</div>
 </div>
 
 <script>
 
-// ⏱ 12 минут (ОДИНАКОВО ДЛЯ ВСЕХ)
-const END_TIME = Date.now() + 12 * 60 * 1000;
+// 🔥 ВАЖНО: ОБЩЕЕ ВРЕМЯ ДЛЯ ВСЕХ
+// просто поставь время, когда закончится 12 минутный таймер
+
+const END_TIME = new Date("2026-06-05T20:12:00").getTime();
 
 function updateTimer(){
     const distance = END_TIME - Date.now();
 
     if(distance <= 0){
-        document.getElementById("timer").textContent = "00:00:00";
+        document.getElementById("timer").textContent = "00:00";
         return;
     }
 
-    const hours = Math.floor(distance / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    const minutes = Math.floor(distance / 1000 / 60);
+    const seconds = Math.floor((distance / 1000) % 60);
 
     document.getElementById("timer").textContent =
-        String(hours).padStart(2,"0") + ":" +
         String(minutes).padStart(2,"0") + ":" +
         String(seconds).padStart(2,"0");
 }
