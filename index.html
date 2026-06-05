@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пойдем в РБ</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial,sans-serif;
+    color:white;
+    background:linear-gradient(135deg,#667eea,#764ba2,#6a11cb);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.card{
+    text-align:center;
+    padding:60px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+h1{
+    font-size:2.5rem;
+    margin-bottom:25px;
+}
+
+#timer{
+    font-size:6rem;
+    font-weight:900;
+    text-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🚀 Пойдем в РБ через</h1>
+    <div id="timer">00:12:00</div>
+</div>
+
+<script>
+
+// ⏱ 12 минут (ОДИНАКОВО ДЛЯ ВСЕХ)
+const END_TIME = Date.now() + 12 * 60 * 1000;
+
+function updateTimer(){
+    const distance = END_TIME - Date.now();
+
+    if(distance <= 0){
+        document.getElementById("timer").textContent = "00:00:00";
+        return;
+    }
+
+    const hours = Math.floor(distance / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("timer").textContent =
+        String(hours).padStart(2,"0") + ":" +
+        String(minutes).padStart(2,"0") + ":" +
+        String(seconds).padStart(2,"0");
+}
+
+updateTimer();
+setInterval(updateTimer,1000);
+
+</script>
+
+</body>
+</html>
